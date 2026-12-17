@@ -24,9 +24,10 @@
     <link rel="alternate" hreflang="zh-Hans" href="https://yuyi-hk.com/zh-hans/">
     <link rel="alternate" hreflang="x-default" href="https://yuyi-hk.com/">
     <link rel="icon" href="/media/yuwin-logo.svg" type="image/svg+xml">
+    <link rel="preload" as="font" type="font/woff2" crossorigin="" href="/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2">
     <link rel="preload" href="/media/y7-small.webp" as="image" fetchpriority="high">
-    <script type="module" crossorigin="" src="/assets/index-BroVJcq6.js"></script>
-    <link rel="stylesheet" crossorigin="" href="/assets/index-DVydo0SI.css">
+    <script type="module" crossorigin="" src="/assets/index-CZ0I6W2i.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-CEAjYbIR.css">
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -73,7 +74,7 @@
       </nav>
       <div class="tools">
         <div class="chooser">
-          <button aria-label="选择语言" id="language" aria-expanded="false" aria-controls="languages" data-a="language">
+          <button aria-label="简 · 选择语言" id="language" aria-expanded="false" aria-controls="languages">
             <svg><use href="#globe" /></svg><span>简</span><svg><use href="#chevron" /></svg>
           </button>
           <div class="menu" id="languages" hidden>
@@ -96,7 +97,7 @@
           <div class="ghost" aria-hidden="true">Y7</div>
           <div class="model" aria-hidden="true">
             <img id="y7-preview" src="/media/y7-small.webp" width="668" height="2160" alt="" fetchpriority="high">
-            <img id="u7-preview" src="/media/u7-small.webp" width="569" height="2160" alt="">
+            <img id="u7-preview" loading="lazy" fetchpriority="low" src="/media/u7-small.webp" width="569" height="2160" alt="">
           </div>
           <canvas id="scene" aria-hidden="true"></canvas>
           <div class="shade"></div>
@@ -108,6 +109,10 @@
                 <span data-t="titleA">具身智能</span><br><span data-t="titleB">走进现场</span><span class="period">.</span>
               </h1>
               <p data-t="intro">面向城市轨道交通与高压电力设施，研发自主机器人与端侧人工智能。</p>
+              <nav aria-label="机器人" class="spec-shortcuts" data-a="robots">
+                <a id="y7" data-model-page="y7" href="/zh-hans/robots/y7/" data-t="y7Page">Y7 轨道交通机器人规格</a>
+                <a id="u7" data-model-page="u7" href="/zh-hans/robots/u7/" data-t="u7Page">U7 变电站机器人规格</a>
+              </nav>
               <div class="actions">
                 <a class="pill primary" id="explore" href="#y7"><span data-t="explore">探索机器人</span><svg class="down"><use href="#arrow" /></svg></a>
                 <button id="film-start">
@@ -264,11 +269,9 @@
     </main>
 
     <footer class="block" id="contact">
-      <noscript>
-        <nav class="links">
-          <a href="/" lang="en">English</a><a href="/zh-hant/" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" lang="zh-Hans">简体中文</a>
-        </nav>
-      </noscript>
+      <nav aria-label="选择语言" class="links static-languages" data-a="language">
+        <a href="/" lang="en">English</a><a href="/zh-hant/" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" lang="zh-Hans">简体中文</a>
+      </nav>
       <div class="kicker" data-t="contact">联系我们</div>
       <a aria-label="商务咨询，发送邮件" class="mail" href="mailto:contact@yuyi-hk.com" data-a="emailBusiness">
         <span data-t="business">商务咨询</span>
