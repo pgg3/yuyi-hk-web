@@ -1,12 +1,4 @@
-var e=`#version 300 es
-precision highp float;
-out vec2 uv;
-void main(){
-  uv=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));
-  gl_Position=vec4(uv*2.-1.,0.,1.);
-}
-`;async function t(e,t,n,r){let i=e.createProgram();for(let[r,a]of[[e.VERTEX_SHADER,t],[e.FRAGMENT_SHADER,n]]){let t=e.createShader(r);e.shaderSource(t,a),e.compileShader(t),e.attachShader(i,t),e.deleteShader(t)}if(e.linkProgram(i),r)for(;!e.isContextLost()&&!e.getProgramParameter(i,r.COMPLETION_STATUS_KHR);)await new Promise(requestAnimationFrame);if(e.isContextLost())throw Error(`WebGL context lost`);if(!e.getProgramParameter(i,e.LINK_STATUS))throw Error(e.getAttachedShaders(i).map(t=>e.getShaderInfoLog(t)).join(`
-`)+e.getProgramInfoLog(i));let a={};for(let t=0;t<e.getProgramParameter(i,e.ACTIVE_UNIFORMS);++t){let{name:n}=e.getActiveUniform(i,t);a[n]=e.getUniformLocation(i,n)}return()=>(e.useProgram(i),a)}function n(e,t,n){let r=new Float32Array((t+1)*(n+1)*2),i=new Uint16Array(t*n*6),a=0;for(let e=0;e<=n;e++)for(let o=0;o<=t;o++){let s=e*(t+1)+o;if(r[s*2]=o/t,r[s*2+1]=e/n,o<t&&e<n){let e=s+t+1;i.set([s,e,e+1,s,e+1,s+1],a),a+=6}}let o=e.createVertexArray();return e.bindVertexArray(o),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,r,e.STATIC_DRAW),e.vertexAttribPointer(0,2,e.FLOAT,!1,0,0),e.enableVertexAttribArray(0),e.bindBuffer(e.ELEMENT_ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ELEMENT_ARRAY_BUFFER,i,e.STATIC_DRAW),e.bindVertexArray(null),{vao:o,count:i.length,points:r.length/2}}async function r(r,i,a){let o=r.getContext(`webgl2`,{alpha:!0,antialias:!1,depth:!1,powerPreference:`high-performance`});if(!o)return null;let s=o.getExtension(`KHR_parallel_shader_compile`),[c,l,u]=await Promise.all([t(o,`#version 300 es
+import{t as e}from"./gl-program-DNAiUc9i.js";var t=`#version 300 es
 precision highp float;
 layout(location=0) in vec2 uv;
 uniform sampler2D plate;
@@ -85,8 +77,8 @@ void main(){
   float z=pos.z-depth*box.z-dot(offset,tilt);
   vec2 screen=lens.xy+offset*lens.z/max(lens.z-z,.3*lens.z);
   gl_Position=vec4(screen/viewport*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
-}
-`,`#version 300 es
+}\r
+`,n=`#version 300 es
 precision highp float;
 in vec2 st;
 in vec4 dust;
@@ -157,8 +149,15 @@ void main(){
   color+=.08*beam*band*step(.45,fract(st.y*750.));
   float a=base.a*reveal;
   frag=vec4(color*a,a);
-}
-`,s),t(o,e,`#version 300 es
+}\r
+`,r=`#version 300 es
+precision highp float;
+out vec2 uv;
+void main(){
+  uv=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));
+  gl_Position=vec4(uv*2.-1.,0.,1.);
+}\r
+`,i=`#version 300 es
 precision highp float;
 uniform sampler2D inputTex;
 uniform vec2 delta;
@@ -174,8 +173,8 @@ void main(){
   sum+=.316216*(tap(1.384615)+tap(-1.384615));
   sum+=.07027*(tap(3.230769)+tap(-3.230769));
   frag=vec4(sum,1.);
-}
-`,s),t(o,e,`#version 300 es
+}\r
+`,a=`#version 300 es
 precision highp float;
 uniform sampler2D image, glow;
 uniform vec2 viewport, look, eye, center;
@@ -226,5 +225,5 @@ void main(){
   color+=bloom*mix(.17,.105,hero);
   float grain=(hash(gl_FragCoord.xy)-.5)*.021;
   frag=vec4(max(vec3(0.),color+grain),model.a);
-}
-`,s)]),d=n(o,136,458),f=o.getParameter(o.MAX_TEXTURE_SIZE),p=(e,t=0)=>{o.activeTexture(o.TEXTURE0+t),o.bindTexture(o.TEXTURE_2D,e)};function m(e){let t=o.createTexture();return p(t),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_MIN_FILTER,e?o.LINEAR_MIPMAP_LINEAR:o.LINEAR),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_MAG_FILTER,o.LINEAR),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_WRAP_S,o.CLAMP_TO_EDGE),o.texParameteri(o.TEXTURE_2D,o.TEXTURE_WRAP_T,o.CLAMP_TO_EDGE),t}let h=i.map(()=>m(!0));function g(e,t){p(h[t]),o.pixelStorei(o.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!0),o.texImage2D(o.TEXTURE_2D,0,o.RGBA,o.RGBA,o.UNSIGNED_BYTE,e),o.generateMipmap(o.TEXTURE_2D)}if(await Promise.all(i.map(e=>e.decode())),i.some(e=>Math.max(e.naturalWidth,e.naturalHeight)>f))return null;i.forEach(g);let _=new Set;async function v(e){_.add(e);let t=new Image;t.fetchPriority=`low`,t.src=e===0?`/media/y7.webp`:`/media/u7.webp`;try{await t.decode();let n=Math.min(f,innerWidth<760?3200:5e3);if(t.naturalHeight>n){let r=await createImageBitmap(t,{resizeHeight:n,resizeQuality:`high`,premultiplyAlpha:`premultiply`});g(r,e),r.close()}else g(t,e);a()}catch{}}let y=[1,5,5].map(e=>({texture:m(!1),fbo:o.createFramebuffer(),scale:e})),b=1;return{resize:function(e,t){b=Math.min(devicePixelRatio,2,Math.sqrt(29e5/(e*t)),f/Math.max(e,t)),r.width=Math.round(e*b),r.height=Math.round(t*b);for(let e of y)if(e.w=Math.ceil(r.width/e.scale),e.h=Math.ceil(r.height/e.scale),p(e.texture),o.texImage2D(o.TEXTURE_2D,0,o.RGBA,e.w,e.h,0,o.RGBA,o.UNSIGNED_BYTE,null),o.bindFramebuffer(o.FRAMEBUFFER,e.fbo),o.framebufferTexture2D(o.FRAMEBUFFER,o.COLOR_ATTACHMENT0,o.TEXTURE_2D,e.texture,0),o.checkFramebufferStatus(o.FRAMEBUFFER)!==o.FRAMEBUFFER_COMPLETE)throw Error(`Framebuffer unavailable`)},render:function(e,t,n){let{w:r,h:a,box:s,model:m,cloud:g,sweep:x,hero:S,stage:C,visible:w,density:T}=e,[E,D,O,k]=s,A=i[m].naturalHeight;!_.has(m)&&S===0&&w>0&&k*b>A&&f>A&&!navigator.connection?.saveData&&v(m);let[j,M,N]=y;o.bindFramebuffer(o.FRAMEBUFFER,j.fbo),o.viewport(0,0,j.w,j.h),o.clear(o.COLOR_BUFFER_BIT);let P=c();if(o.bindVertexArray(d.vao),p(h[m]),o.uniform4fv(P.box,s),o.uniform2f(P.viewport,r,a),o.uniform2fv(P.look,n),o.uniform2fv(P.tilt,e.tilt),o.uniform3fv(P.lens,e.lens),o.uniform1f(P.time,t),o.uniform1f(P.tower,m),o.uniform1f(P.hero,S),o.uniform1f(P.cloud,g),o.uniform1f(P.pixelRatio,b),o.uniform1f(P.sweep,x),o.uniform1f(P.density,T),o.uniform1i(P.inspect,0),o.uniform1i(P.points,0),o.uniform1f(P.reveal,w*(1-g)*(1-.93*T)),o.drawElements(o.TRIANGLES,d.count,o.UNSIGNED_SHORT,0),g>0&&(o.uniform1i(P.points,1),o.uniform1f(P.reveal,w*Math.min(g*3,1)),o.enable(o.BLEND),o.blendFunc(o.ONE,o.ONE_MINUS_SRC_ALPHA),o.drawArrays(o.POINTS,0,d.points),o.disable(o.BLEND)),T>0&&g<1){let e=Math.max(0,-D/k),t=Math.min(1,(a-D)/k),n=Math.min(480,Math.ceil(O*b/2.5)),r=Math.min(900,Math.ceil((t-e)*k*b/2.5));o.bindVertexArray(null),o.uniform4f(P.samples,n,r,e,t),o.uniform1i(P.points,1),o.uniform1i(P.inspect,1),o.uniform1f(P.reveal,T*w*(1-g)),o.enable(o.BLEND),o.blendFunc(o.ONE,o.ONE_MINUS_SRC_ALPHA),o.drawArrays(o.POINTS,0,n*r),o.disable(o.BLEND)}o.bindVertexArray(null);let F=l();o.viewport(0,0,M.w,M.h);for(let e of[M,N]){let t=e===M;o.bindFramebuffer(o.FRAMEBUFFER,e.fbo),p(t?j.texture:M.texture),o.uniform2f(F.delta,t?1.8/e.w:0,t?0:1.8/e.h),o.drawArrays(o.TRIANGLES,0,3)}o.bindFramebuffer(o.FRAMEBUFFER,null),o.viewport(0,0,j.w,j.h);let I=u();p(j.texture),p(N.texture,1),o.uniform1i(I.glow,1),o.uniform2f(I.viewport,r,a),o.uniform2fv(I.look,n),o.uniform1f(I.time,t),o.uniform1f(I.tower,m),o.uniform1f(I.hero,S),o.uniform1f(I.stage,C),o.uniform2f(I.center,(E+O*.5)/r,(D+k)/a);let[L,R]=e.project(.5,.0799,.29);o.uniform2f(I.eye,L/r,R/a),o.uniform1f(I.beamWidth,O/a*(1-g)*w),o.drawArrays(o.TRIANGLES,0,3)}}}export{r as createRenderer};
+}\r
+`;function o(e,t,n){let r=new Float32Array((t+1)*(n+1)*2),i=new Uint16Array(t*n*6),a=0;for(let e=0;e<=n;e++)for(let o=0;o<=t;o++){let s=e*(t+1)+o;if(r[s*2]=o/t,r[s*2+1]=e/n,o<t&&e<n){let e=s+t+1;i.set([s,e,e+1,s,e+1,s+1],a),a+=6}}let o=e.createVertexArray();return e.bindVertexArray(o),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,r,e.STATIC_DRAW),e.vertexAttribPointer(0,2,e.FLOAT,!1,0,0),e.enableVertexAttribArray(0),e.bindBuffer(e.ELEMENT_ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ELEMENT_ARRAY_BUFFER,i,e.STATIC_DRAW),e.bindVertexArray(null),{vao:o,count:i.length,points:r.length/2}}async function s(s,c,l){let u=s.getContext(`webgl2`,{alpha:!0,antialias:!1,depth:!1,powerPreference:`high-performance`});if(!u)return null;let d=u.getExtension(`KHR_parallel_shader_compile`),[f,p,m]=await Promise.all([e(u,t,n,d),e(u,r,i,d),e(u,r,a,d)]),h=o(u,136,458),g=u.getParameter(u.MAX_TEXTURE_SIZE),_=(e,t=0)=>{u.activeTexture(u.TEXTURE0+t),u.bindTexture(u.TEXTURE_2D,e)};function v(e){let t=u.createTexture();return _(t),u.texParameteri(u.TEXTURE_2D,u.TEXTURE_MIN_FILTER,e?u.LINEAR_MIPMAP_LINEAR:u.LINEAR),u.texParameteri(u.TEXTURE_2D,u.TEXTURE_MAG_FILTER,u.LINEAR),u.texParameteri(u.TEXTURE_2D,u.TEXTURE_WRAP_S,u.CLAMP_TO_EDGE),u.texParameteri(u.TEXTURE_2D,u.TEXTURE_WRAP_T,u.CLAMP_TO_EDGE),t}let y=c.map(()=>v(!0));function b(e,t){_(y[t]),u.pixelStorei(u.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!0),u.texImage2D(u.TEXTURE_2D,0,u.RGBA,u.RGBA,u.UNSIGNED_BYTE,e),u.generateMipmap(u.TEXTURE_2D)}if(await Promise.all(c.map(e=>e.decode())),c.some(e=>Math.max(e.naturalWidth,e.naturalHeight)>g))return null;c.forEach(b);let x=new Set;async function S(e){x.add(e);let t=new Image;t.fetchPriority=`low`,t.src=e===0?`/media/y7.webp`:`/media/u7.webp`;try{await t.decode();let n=Math.min(g,innerWidth<760?3200:5e3);if(t.naturalHeight>n){let r=await createImageBitmap(t,{resizeHeight:n,resizeQuality:`high`,premultiplyAlpha:`premultiply`});b(r,e),r.close()}else b(t,e);l()}catch{}}let C=[1,5,5].map(e=>({texture:v(!1),fbo:u.createFramebuffer(),scale:e})),w=1;return{resize:function(e,t){w=Math.min(devicePixelRatio,2,Math.sqrt(29e5/(e*t)),g/Math.max(e,t)),s.width=Math.round(e*w),s.height=Math.round(t*w);for(let e of C)if(e.w=Math.ceil(s.width/e.scale),e.h=Math.ceil(s.height/e.scale),_(e.texture),u.texImage2D(u.TEXTURE_2D,0,u.RGBA,e.w,e.h,0,u.RGBA,u.UNSIGNED_BYTE,null),u.bindFramebuffer(u.FRAMEBUFFER,e.fbo),u.framebufferTexture2D(u.FRAMEBUFFER,u.COLOR_ATTACHMENT0,u.TEXTURE_2D,e.texture,0),u.checkFramebufferStatus(u.FRAMEBUFFER)!==u.FRAMEBUFFER_COMPLETE)throw Error(`Framebuffer unavailable`)},render:function(e,t,n){let{w:r,h:i,box:a,model:o,cloud:s,sweep:l,hero:d,stage:v,visible:b,density:T}=e,[E,D,O,k]=a,A=c[o].naturalHeight;!x.has(o)&&d===0&&b>0&&k*w>A&&g>A&&!navigator.connection?.saveData&&S(o);let[j,M,N]=C;u.bindFramebuffer(u.FRAMEBUFFER,j.fbo),u.viewport(0,0,j.w,j.h),u.clear(u.COLOR_BUFFER_BIT);let P=f();if(u.bindVertexArray(h.vao),_(y[o]),u.uniform4fv(P.box,a),u.uniform2f(P.viewport,r,i),u.uniform2fv(P.look,n),u.uniform2fv(P.tilt,e.tilt),u.uniform3fv(P.lens,e.lens),u.uniform1f(P.time,t),u.uniform1f(P.tower,o),u.uniform1f(P.hero,d),u.uniform1f(P.cloud,s),u.uniform1f(P.pixelRatio,w),u.uniform1f(P.sweep,l),u.uniform1f(P.density,T),u.uniform1i(P.inspect,0),u.uniform1i(P.points,0),u.uniform1f(P.reveal,b*(1-s)*(1-.93*T)),u.drawElements(u.TRIANGLES,h.count,u.UNSIGNED_SHORT,0),s>0&&(u.uniform1i(P.points,1),u.uniform1f(P.reveal,b*Math.min(s*3,1)),u.enable(u.BLEND),u.blendFunc(u.ONE,u.ONE_MINUS_SRC_ALPHA),u.drawArrays(u.POINTS,0,h.points),u.disable(u.BLEND)),T>0&&s<1){let e=Math.max(0,-D/k),t=Math.min(1,(i-D)/k),n=Math.min(480,Math.ceil(O*w/2.5)),r=Math.min(900,Math.ceil((t-e)*k*w/2.5));u.bindVertexArray(null),u.uniform4f(P.samples,n,r,e,t),u.uniform1i(P.points,1),u.uniform1i(P.inspect,1),u.uniform1f(P.reveal,T*b*(1-s)),u.enable(u.BLEND),u.blendFunc(u.ONE,u.ONE_MINUS_SRC_ALPHA),u.drawArrays(u.POINTS,0,n*r),u.disable(u.BLEND)}u.bindVertexArray(null);let F=p();u.viewport(0,0,M.w,M.h);for(let e of[M,N]){let t=e===M;u.bindFramebuffer(u.FRAMEBUFFER,e.fbo),_(t?j.texture:M.texture),u.uniform2f(F.delta,t?1.8/e.w:0,t?0:1.8/e.h),u.drawArrays(u.TRIANGLES,0,3)}u.bindFramebuffer(u.FRAMEBUFFER,null),u.viewport(0,0,j.w,j.h);let I=m();_(j.texture),_(N.texture,1),u.uniform1i(I.glow,1),u.uniform2f(I.viewport,r,i),u.uniform2fv(I.look,n),u.uniform1f(I.time,t),u.uniform1f(I.tower,o),u.uniform1f(I.hero,d),u.uniform1f(I.stage,v),u.uniform2f(I.center,(E+O*.5)/r,(D+k)/i);let[L,R]=e.project(.5,.0799,.29);u.uniform2f(I.eye,L/r,R/i),u.uniform1f(I.beamWidth,O/i*(1-s)*b),u.drawArrays(u.TRIANGLES,0,3)}}}export{s as createRenderer};
